@@ -1,0 +1,30 @@
+Step 1: Create the GitHub repository and a classic PAT
+
+Step 2: install dependencies
+    npm init -y
+    npm install express
+
+Step 3: Build
+    docker build -t program-6 .
+
+Step 4: Test and delete the container:
+    docker run -d -p 3000:3000 --name p6-test program-6
+    curl http://localhost:3000
+    docker rm -f p6-test
+
+Step 5: Tag the image for Docker Hub
+    docker tag program-6 <dockerhub-username>/program-6:latest
+
+Step 6: Log in and push to Docker Hub
+    docker login -u <dockerhub-username>
+    docker push <dockerhub-username>/program-6:latest
+
+Step 7: Tag the image for GitHub Container Registry (GHCR)
+    docker tag program-6 ghcr.io/<github-username>/program-6:latest
+
+Step 8: Log in to GHCR and push
+    read -s GITHUB_PAT
+    (Paste the Token)
+    echo $GITHUB_PAT | docker login ghcr.io -u <github-username> --password-stdin
+    docker push ghcr.io/<github-username>/program-6:latest
+
